@@ -1,0 +1,170 @@
+# ============================================
+# CORPORATE WIKI FRAMEWORK — mkdocs.yml
+# ============================================
+
+site_name: Corporate Wiki
+site_url: https://docs.yourcompany.com/
+site_dir: site
+
+# --- Tema Material ---
+theme:
+  name: material
+  custom_dir: overrides
+  language: pt
+  palette:
+    # Esquema escuro (padrão)
+    - scheme: slate
+      primary: grey
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Ativar modo claro
+    # Esquema claro
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Ativar modo escuro
+  icon:
+    logo: material/domain
+    repo: fontawesome/brands/github
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.instant
+    - navigation.top
+    - navigation.tracking
+    - navigation.indexes
+    - toc.follow
+    - toc.integrate
+    - search.highlight
+    - search.share
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tooltips
+    - content.breadcrumbs
+
+# --- Plugins ---
+plugins:
+  - search:
+      lang: pt
+  - tags
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: datetime
+  - minify:
+      minify_html: true
+  - macros
+  - section-index
+
+# --- Extensions Markdown ---
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - attr_list
+  - md_in_html
+  - footnotes
+  - tables
+  - def_list
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - toc:
+      permalink: "#"
+      title: Nesta página
+      toc_depth: 3
+
+# --- CSS Personalizado ---
+extra_css:
+  - stylesheets/framework.css
+
+# --- NAVEGAÇÃO ---
+nav:
+  - "Visão Geral":
+      - Início: index.md
+      - "Como usar este framework": guia/uso.md
+      - "Padrões de Escrita": guia/padroes.md
+      - "Versionamento": guia/versionamento.md
+
+  - "Estratégico":
+      - "Negócio & Visão": estrategico/negocio.md
+      - "Roadmaps": estrategico/roadmaps.md
+      - "Financeiro & KPIs": estrategico/financeiro-kpis.md
+      - "Análise de Mercado": estrategico/mercado.md
+
+  - "Técnico":
+      - "Engenharia":
+          - "Visão Geral": tecnico/engenharia/index.md
+          - "Cultura & Princípios": cultura/principios.md
+          - "Processos de Dev": tecnico/engenharia/processos.md
+          - "Padrões de Código": tecnico/engenharia/padroes.md
+      - "Arquitetura":
+          - "Visão Geral": tecnico/arquitetura/index.md
+          - "Decisões (ADRs)": tecnico/arquitetura/adrs.md
+          - "Diagramas de Sistema": tecnico/arquitetura/diagramas.md
+          - "Exemplo: Escolha do Banco": tecnico/arquitetura/001-escolha-do-banco.md
+      - "DevOps & Infra":
+          - "CI/CD": tecnico/devops/cicd.md
+          - "Deploy": tecnico/devops/deploy.md
+          - "Cloud & Infra": tecnico/infraestrutura/cloud.md
+      - "Segurança & Dados":
+          - "Políticas de Segurança": tecnico/seguranca/politicas.md
+          - "Modelagem de Dados": tecnico/dados/modelagem.md
+          - "Integrações": tecnico/dados/integracoes.md
+
+  - "Operacional":
+      - "Processos Internos": operacional/processos/index.md
+      - "Incidentes & On-call":
+          - "Visão Geral": operacional/incidentes/index.md
+          - "Exemplo: Lentidão PDV": operacional/incidentes/2026-05-14-lentidao-pdv.md
+      - "Runbooks": operacional/runbooks/index.md
+      - "Suporte & Atendimento": operacional/suporte/index.md
+
+  - "Governança & Produto":
+      - "Compliance & Auditoria": governanca/compliance/index.md
+      - "Gestão & Equipes": governanca/gestao/index.md
+      - "Visão de Produto": produto/visao-produto.md
+      - "Módulos & Funcionalidades": produto/modulos.md
+
+  - "Pessoas & Cultura":
+      - "Onboarding": onboarding/index.md
+      - "Cultura Organizacional": cultura/organizacional.md
+      - "Benefícios & Carreira": cultura/carreira.md
+
+  - "Templates":
+      - "Processo": templates/processo-padrao.md
+      - "Sistema / Serviço": templates/sistema-servico.md
+      - "API": templates/api-doc.md
+      - "Squad": templates/squad-perfil.md
+      - "Incidente": templates/incidente-postmortem.md
+      - "ADR": templates/adr-template.md
+      - "Runbook": templates/runbook-template.md
+      - "Onboarding": templates/onboarding-checklist.md
+
+# --- Copyright ---
+copyright: Copyright &copy; 2026 Your Company
+repo_name: organization/corporate-wiki
